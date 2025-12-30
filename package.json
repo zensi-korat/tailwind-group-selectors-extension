@@ -1,0 +1,77 @@
+{
+  "name": "tailwind-grouped-variants",
+  "displayName": "Tailwind Grouped Variants",
+  "description": "Expand grouped Tailwind variant syntax like hover:(bg-red-400 text-green-100) into standard classes in real-time or on save.",
+  "version": "0.1.0",
+  "publisher": "your-publisher",
+  "private": true,
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Linters",
+    "Formatters",
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished",
+    "onLanguage:javascript",
+    "onLanguage:typescript",
+    "onLanguage:javascriptreact",
+    "onLanguage:typescriptreact",
+    "onLanguage:html",
+    "onLanguage:vue",
+    "onLanguage:svelte"
+  ],
+  "main": "out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "tailwindGroupedVariants.expandFile",
+        "title": "Tailwind: Expand Grouped Variants (File)"
+      }
+    ],
+    "configuration": {
+      "title": "Tailwind Grouped Variants",
+      "properties": {
+        "tailwindGroupedVariants.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable real-time expansion of grouped Tailwind variants."
+        },
+        "tailwindGroupedVariants.expandOnType": {
+          "type": "boolean",
+          "default": true,
+          "description": "Expand grouped variants automatically while typing."
+        },
+        "tailwindGroupedVariants.expandOnSave": {
+          "type": "boolean",
+          "default": false,
+          "description": "Expand grouped variants when saving the file."
+        },
+        "tailwindGroupedVariants.attributes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [
+            "class",
+            "className"
+          ],
+          "description": "Attribute names to scan for grouped variants."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "tsc -p .",
+    "watch": "tsc -w -p .",
+    "demo": "node out/demo.js"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "@types/vscode": "^1.85.0",
+    "typescript": "^5.6.3"
+  }
+}
